@@ -6,6 +6,7 @@ const botaoIniciar = document.querySelector('.app__card-primary-button')
 const botoes = document.querySelectorAll('.app__card-button')
 const musicaFocoInput = document.querySelector('#alternar-musica')
 const startPauseButton = document.querySelector('#start-pause')
+const iniciarOuPausarButton = document.querySelector('#start-pause span')
 
 /**
  * importar musica para o script
@@ -21,14 +22,7 @@ const displayTempo = document.querySelector('#timer');
 const banner = document.querySelector('.app__image');
 const titulo = document.querySelector('.app__title')
 
-/**
- * temporizador
- */
-const duracaoFoco = 1500; 
-const duracaoDescansoCurto = 300; 
-const duracaoDescansoLongo = 900;
-
-let tempoDecorridoEmSegundos = 5
+let tempoDecorridoEmSegundos = 1500
 let intervaloId = null
 
 
@@ -45,22 +39,26 @@ musicaFocoInput.addEventListener('change', () => {
 
 
 focoButton.addEventListener('click', () => {
+    tempoDecorridoEmSegundos = 1500
     alterarContexto('foco')
     focoButton.classList.add('active')
 })
 
 curtoButton.addEventListener('click', () => {
+    tempoDecorridoEmSegundos = 300
     alterarContexto('descanso-curto')
     curtoButton.classList.add('active')
 
 })
 
 longoButton.addEventListener('click', () => {
+    tempoDecorridoEmSegundos = 900
     alterarContexto('descanso-longo')
     longoButton.classList.add('active')
 })
 
 function alterarContexto(contexto) {
+    mostrarTempo()
     botoes.forEach(function (contexto) {
         contexto.classList.remove('active')
     })
@@ -99,7 +97,7 @@ const contagemRegressica = () => {
         return
     }
     tempoDecorridoEmSegundos -= 1
-    console.log('Temporizador: ' + tempoDecorridoEmSegundos)
+    mostrarTempo()
 }
 
 startPauseButton.addEventListener('click', iniciarOuPausar)
@@ -111,10 +109,20 @@ function iniciarOuPausar() {
         zerar()
         return
     }
-    intervaloId = setInterval(contagemRegressica,1000) //recebe o valor em milisegundos
+    intervaloId = setInterval(contagemRegressica, 1000) //recebe o valor em milisegundos
+    iniciarOuPausarButton.textContent = "Pausar"
 }
 
 function zerar() {
     clearInterval(intervaloId)
+    iniciarOuPausarButton.textContent = "Começar"
     intervaloId = null
 }
+
+function mostrarTempo() {
+    const tempo = new Date(tempoDecorridoEmSegundos * 1000)
+    const tempoFormatado = tempo.toLocaleTimeString('pt-Br', {minute: '2-digit', second: '2-digit'})
+    displayTempo.innerHTML = `${tempoFormatado}`
+}
+
+mostrarTempo()
