@@ -93,7 +93,6 @@ const contagemRegressica = () => {
         musicaTemporizadorZerado.play()
         alert('Tempo finalizado')
         zerar()
-        tempoDecorridoEmSegundos = 5
         return
     }
     tempoDecorridoEmSegundos -= 1
